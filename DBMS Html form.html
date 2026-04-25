@@ -1,0 +1,519 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Student Registration SaaS</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:'Inter',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:22px;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#a18cd1);
+}
+
+.wrapper{
+width:100%;
+max-width:980px;
+display:grid;
+grid-template-columns:1fr 1.2fr;
+border-radius:26px;
+overflow:hidden;
+background:rgba(255,255,255,.55);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.6);
+box-shadow:0 30px 90px rgba(15,23,42,.10);
+}
+
+.left{
+position:relative;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+padding:42px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.left::before{
+content:"";
+position:absolute;
+width:220px;
+height:220px;
+background:rgba(106,5,114,.15);
+border-radius:50%;
+top:-60px;
+right:-60px;
+}
+
+.left::after{
+content:"";
+position:absolute;
+width:160px;
+height:160px;
+background:rgba(161,140,209,.18);
+border-radius:50%;
+bottom:-50px;
+left:-40px;
+}
+
+.left-card{
+position:relative;
+padding:26px;
+border-radius:22px;
+background:rgba(255,255,255,.35);
+border:1px solid rgba(255,255,255,.6);
+backdrop-filter:blur(10px);
+box-shadow:0 10px 30px rgba(15,23,42,.08);
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+}
+
+.left i{
+font-size:60px;
+color:#6a0572;
+margin-bottom:14px;
+}
+
+.left h2{
+font-size:32px;
+color:#0f172a;
+font-weight:600;
+margin-top:12px;
+}
+
+.right{
+padding:34px;
+position:relative;
+}
+
+.right-header{
+display:flex;
+align-items:center;
+gap:14px;
+padding:16px 24px;
+margin-bottom:18px;
+border-radius:16px;
+background:rgba(255,255,255,.4);
+border:1px solid rgba(255,255,255,.6);
+backdrop-filter:blur(10px);
+width:100%;
+box-shadow:inset 0 0 0 3px rgba(106,5,114,.45);
+}
+
+.right-header i{
+color:#6a0572;
+font-size:18px;
+}
+
+.right-header h3{
+font-size:14px;
+color:#0f172a;
+font-weight:600;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.input{
+margin-bottom:14px;
+position:relative;
+}
+
+label{
+font-size:13px;
+font-weight:500;
+color:#334155;
+display:block;
+margin-bottom:6px;
+letter-spacing:0.3px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+border-radius:14px;
+border:1px solid rgba(148,163,184,.4);
+outline:none;
+font-size:15px;
+background:rgba(255,255,255,.7);
+transition:.2s;
+}
+
+input:focus,select:focus{
+border-color:#6a0572;
+box-shadow:0 0 0 3px rgba(255,117,140,.18);
+}
+
+.phone{
+display:flex;
+}
+
+.phone input{
+border-radius:14px;
+flex:1;
+}
+
+.eye{
+position:absolute;
+right:12px;
+top:38px;
+cursor:pointer;
+color:#64748b;
+}
+
+.eye:hover{
+color:#6a0572;
+}
+
+.radio-group{
+display:flex;
+gap:18px;
+margin-bottom:10px;
+}
+
+.radio-group label{
+display:flex;
+align-items:center;
+gap:8px;
+cursor:pointer;
+font-size:13px;
+color:#334155;
+padding:6px 10px;
+border-radius:12px;
+transition:.2s;
+}
+
+.radio-group label:hover{
+background:rgba(255,117,140,.08);
+}
+
+.radio-group input[type=radio]{
+appearance:none;
+width:16px;
+height:16px;
+border:2px solid #94a3b8;
+border-radius:50%;
+display:grid;
+place-content:center;
+}
+
+.radio-group input[type=radio]::before{
+content:"";
+width:8px;
+height:8px;
+border-radius:50%;
+transform:scale(0);
+transition:.2s;
+background:#6a0572;
+}
+
+.radio-group input[type=radio]:checked{
+border-color:#6a0572;
+}
+
+.radio-group input[type=radio]:checked::before{
+transform:scale(1);
+}
+
+button{
+width:100%;
+padding:12px;
+border:2px solid #6a0572;
+border-radius:14px;
+background:linear-gradient(to right,#f6e6e0,#f2d6cc);
+color:#1f2937;
+font-size:15px;
+cursor:pointer;
+transition:.2s;
+}
+
+button:hover{
+transform:translateY(-1px);
+box-shadow:0 10px 25px rgba(255,117,140,.35);
+}
+
+.error{
+font-size:11px;
+color:#ef4444;
+margin-top:5px;
+min-height:14px;
+}
+
+#modal{
+position:fixed;
+inset:0;
+background:rgba(15,23,42,.4);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.modal-box{
+background:rgba(255,255,255,.9);
+backdrop-filter:blur(10px);
+padding:24px;
+border-radius:16px;
+text-align:center;
+width:90%;
+max-width:320px;
+}
+
+.modal-box h2{
+margin-bottom:8px;
+color:#0f172a;
+}
+
+.modal-box p{
+font-size:13px;
+color:#475569;
+margin-bottom:15px;
+}
+
+@media(max-width:820px){
+.wrapper{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="left">
+<div class="left-card">
+<i class="fa-solid fa-user-graduate"></i>
+<h2>Student Registration</h2>
+</div>
+</div>
+
+<div class="right">
+
+<div class="right-header">
+<i class="fa-solid fa-pen-to-square"></i>
+<h3>Student Registration Form</h3>
+</div>
+
+<form id="form">
+
+<div class="input">
+<label>Full Name</label>
+<input id="name" type="text">
+</div>
+
+<div class="grid">
+<div class="input">
+<label>Roll Number</label>
+<input id="roll" type="text">
+</div>
+
+<div class="input">
+<label>Contact Number</label>
+<div class="phone">
+<input id="phone" type="text">
+</div>
+<div class="error" id="phoneError"></div>
+</div>
+</div>
+
+<div class="input">
+<label>Email Address</label>
+<input id="email" type="email">
+<div class="error" id="emailError"></div>
+</div>
+
+<div class="grid">
+<div class="input">
+<label>Date of Birth</label>
+<input id="dob" type="date">
+</div>
+
+<div class="input">
+<label>Gender</label>
+<select id="gender">
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+
+<div class="input">
+<label>Degree Program</label>
+<select id="program">
+<option value="">Select</option>
+<option>BS-CS</option>
+<option>BS-SE</option>
+<option>BS-IT</option>
+<option>BS-DS</option>
+</select>
+</div>
+
+<div class="input">
+<label>Course Title</label>
+<select id="course">
+<option value="">Select</option>
+<option>Web Development</option>
+<option>Data Structures</option>
+<option>Database Systems</option>
+<option>AI</option>
+</select>
+</div>
+
+<div class="input">
+<label>Current Semester</label>
+<select id="semester">
+<option value="">Select</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+</select>
+</div>
+
+<div class="input">
+<label>Enrollment Type</label>
+<div class="radio-group">
+<label><input type="radio" name="type"> Full-Time</label>
+<label><input type="radio" name="type"> Part-Time</label>
+</div>
+<div class="error" id="typeError"></div>
+</div>
+
+<div class="input">
+<label>Create Password</label>
+<input id="pass" type="password">
+<i class="fa-solid fa-eye eye" onclick="toggle('pass')"></i>
+<div class="error" id="passError"></div>
+</div>
+
+<div class="input">
+<label>Confirm Password</label>
+<input id="cpass" type="password">
+<i class="fa-solid fa-eye eye" onclick="toggle('cpass')"></i>
+<div class="error" id="cpassError"></div>
+</div>
+
+<button type="submit">Submit</button>
+
+</form>
+</div>
+</div>
+
+<div id="modal">
+<div class="modal-box">
+<h2>Registration Successful</h2>
+<p>Your data has been submitted successfully.</p>
+<button onclick="document.getElementById('modal').style.display='none'">
+Close
+</button>
+</div>
+</div>
+
+<script>
+function toggle(id){
+let el=document.getElementById(id);
+el.type=el.type==="password"?"text":"password";
+}
+
+document.getElementById("dob").max=
+new Date().toISOString().split("T")[0];
+
+const phone=document.getElementById("phone");
+
+phone.addEventListener("input", function(){
+let v = this.value.replace(/\D/g,'');
+v = v.substring(0,12);
+this.value = v;
+});
+
+function setError(id,msg){
+document.getElementById(id).textContent=msg;
+}
+
+document.getElementById("form").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let email=document.getElementById("email").value.trim();
+let pass=document.getElementById("pass").value;
+let cpass=document.getElementById("cpass").value;
+let rawPhone=phone.value.replace(/\s/g,'');
+
+let type=document.querySelector('input[name="type"]:checked');
+
+let emailR=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+let ok=true;
+
+if(!emailR.test(email)){
+setError("emailError","Enter valid email");
+ok=false;
+}else{
+setError("emailError","");
+}
+
+if(rawPhone.length < 10 || rawPhone.length > 12){
+setError("phoneError","Enter 10–12 digit number");
+ok=false;
+}else{
+setError("phoneError","");
+}
+
+if(pass.length<6){
+setError("passError","Minimum 6 characters");
+ok=false;
+}else{
+setError("passError","");
+}
+
+if(pass!==cpass){
+setError("cpassError","Passwords do not match");
+ok=false;
+}else{
+setError("cpassError","");
+}
+
+if(!type){
+setError("typeError","Select registration type");
+ok=false;
+}else{
+setError("typeError","");
+}
+
+if(ok){
+document.getElementById("modal").style.display="flex";
+this.reset();
+}
+
+});
+</script>
+
+</body>
+</html>
